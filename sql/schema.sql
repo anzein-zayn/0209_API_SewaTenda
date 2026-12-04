@@ -55,7 +55,7 @@ CREATE TABLE IF NOT EXISTS transaksi (
   tanggal_sewa DATE NOT NULL,
   tanggal_kembali_rencana DATE NOT NULL,
   total_biaya DECIMAL(12,2) NOT NULL DEFAULT 0,
-  status ENUM('disewa','dikembalikan') NOT NULL DEFAULT 'disewa',
+  status ENUM('disewa','dikembalikan','terlambat') NOT NULL DEFAULT 'disewa',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_trx_pelanggan FOREIGN KEY (id_pelanggan)
