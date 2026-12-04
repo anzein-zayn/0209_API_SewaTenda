@@ -64,6 +64,9 @@ if ($method === 'POST') {
         json_error('Validasi gagal', 422, ['field' => 'pelanggan_id, unit_id, jumlah, tanggal_sewa, tanggal_rencana_kembali wajib diisi']);
     }
     if (!is_date($d['tanggal_sewa']) || !is_date($tglKembali)) json_error('Format tanggal harus YYYY-MM-DD', 422);
+    if (strtotime($tglKembali) < strtotime($d['tanggal_sewa'])) {
+        json_error('Tanggal rencana kembali tidak boleh sebelum tanggal sewa', 422);
+    }
     $unit = db_row($conn, 'SELECT * FROM unit_alat WHERE id_unit = ?', 'i', [$idUnit]);
     if (!$unit) json_error('Unit alat tidak ditemukan', 404);
     $jumlah = (int)$d['jumlah'];
