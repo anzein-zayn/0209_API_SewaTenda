@@ -10,11 +10,12 @@ required_fields($d, ['nama', 'email', 'password']);
 if (strlen((string)$d['password']) < 8) {
     json_error('Validasi gagal', 422, ['password' => 'Minimal 8 karakter']);
 }
-$role = $d['role'] ?? 'admin';
+// ISS-03: saat ini hanya satu peran Admin; role dari body sengaja diabaikan
+// agar endpoint public tidak bisa membuat akun istimewa.
 $hash = password_hash($d['password'], PASSWORD_BCRYPT);
 
 db_exec($conn, 'INSERT INTO users (nama, email, password, role) VALUES (?, ?, ?, ?)',
-        'ssss', [$d['nama'], $d['email'], $hash, $role]);
+        'ssss', [$d['nama'], $d['email'], $hash, 'admin']);
 
 json_ok([
     'id'    => (int)mysqli_insert_id($conn),
