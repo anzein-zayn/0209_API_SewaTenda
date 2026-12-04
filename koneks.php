@@ -17,5 +17,8 @@ mysqli_set_charset($conn, 'utf8mb4');
 // Kunci JWT. Access Token sengaja tanpa exp (unlimited) hingga logout.
 define('JWT_SECRET', 'sewatenda-access-secret-2026-ganti-di-produksi');
 define('JWT_REFRESH_SECRET', 'sewatenda-refresh-secret-2026-ganti-di-produksi');
+
+// ISS-02: tarif denda 20% per hari dari harga sewa (konfigurasi server).
+define('TARIF_DENDA', 0.20);
 ?>
 
