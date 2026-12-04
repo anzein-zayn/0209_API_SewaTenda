@@ -1,0 +1,14 @@
+RewriteEngine On
+Options -Indexes
+
+RewriteRule ^health$ health.php [QSA,L]
+RewriteRule ^auth/(register|login|refresh|logout|me)$ auth/$1.php [QSA,L]
+RewriteRule ^dashboard/summary$ dashboard.php [QSA,L]
+RewriteRule ^laporan/(transaksi|pengembalian)$ laporan.php?jenis=$1 [QSA,L]
+RewriteRule ^unit-alat/([0-9]+)/stok$ unit-alat-stok.php?id=$1 [QSA,L]
+RewriteRule ^pelanggan/([0-9]+)/transaksi$ pelanggan-transaksi.php?id=$1 [QSA,L]
+RewriteRule ^transaksi/([0-9]+)/status$ transaksi-status.php?id=$1 [QSA,L]
+RewriteRule ^transaksi/([0-9]+)/struk$ transaksi-struk.php?id=$1 [QSA,L]
+RewriteRule ^pengembalian/([0-9]+)/denda$ pengembalian-denda.php?id=$1 [QSA,L]
+RewriteRule ^(kategori|unit-alat|pelanggan|transaksi|pengembalian|dashboard|laporan)$ $1.php [QSA,L]
+RewriteRule ^(kategori|unit-alat|pelanggan|transaksi|pengembalian)/([0-9]+)$ $1.php?id=$2 [QSA,L]
