@@ -5,6 +5,10 @@ $user     = "root";
 $password = "";
 $namadb   = "sewatenda";
 
+// PHP 8.1+ melempar mysqli_sql_exception secara default. Matikan agar
+// db_fail() bisa menerjemahkan error MySQL menjadi status HTTP yang benar.
+mysqli_report(MYSQLI_REPORT_OFF);
+
 $conn = mysqli_connect($server, $user, $password, $namadb);
 if (!$conn) {
     http_response_code(500);
