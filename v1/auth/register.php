@@ -6,6 +6,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_error('Method tidak diizinkan', 
 
 $d = input_json();
 required_fields($d, ['nama', 'email', 'password']);
+// ISS-04: batas minimal password (rekomendasi 8 karakter).
+if (strlen((string)$d['password']) < 8) {
+    json_error('Validasi gagal', 422, ['password' => 'Minimal 8 karakter']);
+}
 $role = $d['role'] ?? 'admin';
 $hash = password_hash($d['password'], PASSWORD_BCRYPT);
 
